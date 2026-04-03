@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modbus-devices"
+version = "1.0.0"
+description = "A Python library for controlling Modbus devices made by AlmDevices."
+authors = [
+    { name = "AlmCoding", email = "your.email@example.com" }
+]
+license = { file = "LICENSE.md" }
+readme = "README.md"
+dependencies = [
+    "pyserial>=3.5",
+]
+
+[tool.setuptools]
+packages = ["modbus_devices"]
+
+[tool.setuptools.package-data]
+modbus_devices = []
+
+[project.urls]
+"Homepage" = "https://www.tindie.com/stores/almcoding/"
+"Repository" = "https://github.com/AlmCoding/modbus-py"
