@@ -20,10 +20,10 @@ class DeviceBase(ABC):
         )
         self.slave_id = new_id
 
-    def set_baudrate(self, new_baudrate):
-        """Change the device's baudrate."""
+    def set_baud_rate(self, new_rate):
+        """Change the device's baud rate."""
         self.client.write_register(
-            self.slave_id, self.RegisterAddress.BAUDRATE.value, new_baudrate
+            self.slave_id, self.RegisterAddress.BAUDRATE.value, new_rate
         )
 
     @abstractmethod

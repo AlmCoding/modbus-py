@@ -22,13 +22,15 @@ class HBridge(DeviceBase):
         self.client.write_register(
             self.slave_id, self.RegisterAddress.ENABLE.value, value
         )
+        return True
 
-    def set_freq(self, left_freq_hz: int, right_freq_hz: int):
+    def set_frequency(self, left_freq_hz: int, right_freq_hz: int):
         self.client.write_registers(
             self.slave_id,
             self.RegisterAddress.LEFT_FREQ.value,
             [left_freq_hz, right_freq_hz],
         )
+        return True
 
     def set_speed(self, speed: float):
         # scale speed -1..1 to 0..MAX_PWM_VALUE and direction
@@ -37,6 +39,7 @@ class HBridge(DeviceBase):
             self.set_pwm(abs(speed), 0)
         else:
             self.set_pwm(0, abs(speed))
+        return True
 
     def set_pwm(self, left_pwm: float, right_pwm: float):
         assert 0 <= left_pwm <= 1.0, "Left PWM must be between 0 and 1"
@@ -48,6 +51,7 @@ class HBridge(DeviceBase):
             self.RegisterAddress.LEFT_PWM.value,
             [left_value, right_value],
         )
+        return True
 
     def set_left_pwm(self, left_pwm: float):
         assert 0 <= left_pwm <= 1.0, "Left PWM must be between 0 and 1"
@@ -55,6 +59,7 @@ class HBridge(DeviceBase):
         self.client.write_register(
             self.slave_id, self.RegisterAddress.LEFT_PWM.value, left_value
         )
+        return True
 
     def set_right_pwm(self, right_pwm: float):
         assert 0 <= right_pwm <= 1.0, "Right PWM must be between 0 and 1"
@@ -62,3 +67,4 @@ class HBridge(DeviceBase):
         self.client.write_register(
             self.slave_id, self.RegisterAddress.RIGHT_PWM.value, right_value
         )
+        return True
